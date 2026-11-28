@@ -20,6 +20,21 @@ std::string byteSizeToString(usize size) {
 }
 
 bool isOpenGLAtLeastVersion(u32 major, u32 minor) {
+#if defined(GEODE_IS_ANDROID)
+    const char* str = (const char*)glGetString(GL_VERSION);
+    if (!str) return true;
+    std::string version = str;
+    if (version.starts_with("OpenGL ES ")) {
+        auto sub = version.substr(10);
+        auto rawVersion = sub.substr(0, sub.find_first_of(' '));
+        auto ver = VersionInfo::parse(rawVersion + ".0");
+        if (ver) {
+            return VersionInfo(3, 1, 0) <= ver.unwrap();
+        }
+        return true;
+    }
+    return true;
+#else
     std::string version = (const char*)glGetString(GL_VERSION);
     if (version.starts_with("OpenGL ES"))
         return false;
@@ -38,6 +53,7 @@ bool isOpenGLAtLeastVersion(u32 major, u32 minor) {
         return false;
 
     return VersionInfo(major, minor, 0) <= ver.unwrap();
+#endif
 }
 
 using ProcGlObjectLabel = void(*)(GLenum, GLuint, GLsizei, const char*);
@@ -45,9 +61,14 @@ using ProcGlObjectLabel = void(*)(GLenum, GLuint, GLsizei, const char*);
 ProcGlObjectLabel glObjectLabelProc = nullptr;
 
 void glObjectLabel(GLenum id, GLuint name, GLsizei length, const char* label) {
-    #ifdef GEODE_WINDOWS
+    #if defined(GEODE_IS_WINDOWS)
     if (!glObjectLabelProc)
         glObjectLabelProc = (ProcGlObjectLabel)wglGetProcAddress("glObjectLabel");
+    if (glObjectLabelProc)
+        glObjectLabelProc(id, name, length, label);
+    #elif defined(GEODE_IS_ANDROID)
+    if (!glObjectLabelProc)
+        glObjectLabelProc = (ProcGlObjectLabel)eglGetProcAddress("glObjectLabelKHR");
     if (glObjectLabelProc)
         glObjectLabelProc(id, name, length, label);
     #endif
@@ -108,3 +129,16 @@ std::optional<std::string> readResourceFile(const asp::fs::Path& path) {
 
     return buffer;
 }
+
+#if defined(GEODE_IS_ANDROID)
+extern "C" {
+    __attribute__((visibility("default"))) void _ZN9PlayLayer23circleWaveWillBeRemovedEP12CCCircleWave(void*, void*) {}
+    __attribute__((visibility("default"))) void _ZThn13992_N9PlayLayer23circleWaveWillBeRemovedEP12CCCircleWave(void*, void*) {}
+
+    __attribute__((visibility("default"))) void _ZN9PlayLayer16currencyWillExitEP19CurrencyRewardLayer(void*, void*) {}
+    __attribute__((visibility("default"))) void _ZThn14000_N9PlayLayer16currencyWillExitEP19CurrencyRewardLayer(void*, void*) {}
+
+    __attribute__((visibility("default"))) void _ZN9PlayLayer12dialogClosedEP11DialogLayer(void*, void*) {}
+    __attribute__((visibility("default"))) void _ZThn14008_N9PlayLayer12dialogClosedEP11DialogLayer(void*, void*) {}
+}
+#endif

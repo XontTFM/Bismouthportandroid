@@ -86,22 +86,25 @@ void GroupManager::initWithObjects(cocos2d::CCArray* objects) {
     addGroupCombination(emptyGroupComb, 0);
     GroupCombinationIndex groupCombIndex = 1;
 
-    for (auto object : CCArrayExt<GameObject*>(objects)) {
-        auto transformGroupId = getTargetGroupIdOfTransformingTrigger(object);
-        auto alphaGroupId     = getTargetGroupIdOfVisibilityTrigger(object);
+    if (objects) {
+        for (auto object : CCArrayExt<GameObject*>(objects)) {
+            if (!object) continue;
+            auto transformGroupId = getTargetGroupIdOfTransformingTrigger(object);
+            auto alphaGroupId     = getTargetGroupIdOfVisibilityTrigger(object);
 
-        if (transformGroupId)
-            transformGroupIds.insert(transformGroupId.value());
-        else if (alphaGroupId)
-            alphaGroupIds.insert(alphaGroupId.value());
+            if (transformGroupId)
+                transformGroupIds.insert(transformGroupId.value());
+            else if (alphaGroupId)
+                alphaGroupIds.insert(alphaGroupId.value());
 
-        dobjects.insert(object);
-        
-        GroupCombination comb = GroupCombination(object);
+            dobjects.insert(object);
+            
+            GroupCombination comb = GroupCombination(object);
 
-        if (groupCombinationIndicies.find(comb) == groupCombinationIndicies.end()) {
-            addGroupCombination(comb, groupCombIndex);
-            groupCombIndex++;
+            if (groupCombinationIndicies.find(comb) == groupCombinationIndicies.end()) {
+                addGroupCombination(comb, groupCombIndex);
+                groupCombIndex++;
+            }
         }
     }
 

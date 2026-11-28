@@ -1,4 +1,7 @@
-# Bismuth
+# Bismuth (JPAndroid Port)
+
+<cg>**Official Android Port by JPAndroid**</c>
+*Original mod created by IliasHDZ*
 
 <cr>**WARNING: This mod is still in the experimental stage and
 is very buggy! Alot of levels will not display correctly. This mod

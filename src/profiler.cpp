@@ -44,8 +44,10 @@ class $modify(MyCCDisplayLinkDirector, cocos2d::CCDisplayLinkDirector) {
             profiler::isTakingGPUTime = false;//Renderer::get() != nullptr;
             takeSnapshotNextFrame = false;
             timeSpentInFunction.clear();
+#ifdef GEODE_IS_WINDOWS
             if (!profiler::isTakingGPUTime)
                 glBeginQuery(GL_TIME_ELAPSED, 50);
+#endif
             processTime = getTime();
         }
 
@@ -57,10 +59,12 @@ class $modify(MyCCDisplayLinkDirector, cocos2d::CCDisplayLinkDirector) {
             processTime = getTime() - processTime;
 
             i64 gpuTime = 0;
+#ifdef GEODE_IS_WINDOWS
             if (!profiler::isTakingGPUTime) {
                 glEndQuery(GL_TIME_ELAPSED);
                 glGetQueryObjecti64v(50, GL_QUERY_RESULT, &gpuTime);
             }
+#endif
             profiler::isTakingGPUTime = false;
 
             std::vector<std::pair<void*, i64>> functionsTime;

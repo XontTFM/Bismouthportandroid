@@ -2,6 +2,8 @@
 
 using namespace geode::prelude;
 
+#if defined(GEODE_IS_WINDOWS)
+
 #define CL_NO_CORE_PROTOTYPES
 #define CL_TARGET_OPENCL_VERSION 310
 #include <CL/cl_icd.h>
@@ -182,3 +184,18 @@ isize getGPUCoreCount() {
 $on_mod(Loaded) {
     getGPUCoreCount();
 }
+
+#else
+
+isize getGPUCoreCount() {
+    int setting = Mod::get()->getSettingValue<int>("gpu_core_count");
+    if (setting != 0)
+        return setting;
+    return 128;
+}
+
+$on_mod(Loaded) {
+    getGPUCoreCount();
+}
+
+#endif

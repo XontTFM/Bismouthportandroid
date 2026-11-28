@@ -1,7 +1,7 @@
 #include "Renderer.hpp"
 #include "Geode/cocos/CCDirector.h"
 #include "Geode/cocos/kazmath/include/kazmath/mat4.h"
-#include "Geode/cocos/platform/win32/CCGL.h"
+#include "gl.hpp"
 #include "Geode/cocos/robtop/keyboard_dispatcher/CCKeyboardDelegate.h"
 #include "Geode/cocos/sprite_nodes/CCSpriteBatchNode.h"
 #include "GroupManager.hpp"
@@ -232,6 +232,14 @@ bool Renderer::init(PlayLayer* layer, CCArray* levelObjects) {
             5.0f
         )->show();
     }
+
+#ifdef GEODE_IS_ANDROID
+    Notification::create(
+        "Bismuth: JPAndroid Port Active",
+        NotificationIcon::Success,
+        2.5f
+    )->show();
+#endif
 
     setID("iliashdz.bismuth/renderer");
 
@@ -464,7 +472,7 @@ void Renderer::updateDebugText() {
         if (debugTextEnabled) {
             auto screenSize = CCDirector::get()->getWinSizeInPixels();
 
-            text += fmt::format("Bismuth renderer {}\n", Mod::get()->getVersion().toVString());
+            text += fmt::format("Bismuth renderer {} (JPAndroid Port)\n", Mod::get()->getVersion().toVString());
             text += fmt::format("OpenGL {}\n", (const char*)glGetString(GL_VERSION));
             text += fmt::format("{}\n", (const char*)glGetString(GL_RENDERER));
             text += "\n";

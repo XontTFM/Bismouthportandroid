@@ -13,7 +13,11 @@ struct CastableFuncPtr {
 static bool loaded = false;
 
 inline void* glGetProcAddressRaw(const char* name) {
+#ifdef GEODE_IS_WINDOWS
     return (void*)wglGetProcAddress(name);
+#else
+    return (void*)eglGetProcAddress(name);
+#endif
 }
 
 inline CastableFuncPtr glGetProcAddress(const char* name) {

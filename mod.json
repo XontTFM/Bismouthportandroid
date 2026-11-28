@@ -1,16 +1,14 @@
 {
-	"geode": "6.0.0-beta.1",
+	"geode": "6.0.0-beta.3",
 	"gd": {
-		"win": "2.2091"
+		"win": "2.2091",
+		"android": "2.2091"
 	},
 	"id": "iliashdz.bismuth",
-	"name": "Bismuth (experimental)",
+	"name": "Bismuth (JPAndroid Port)",
 	"version": "v0.1.0-alpha",
-	"developer": "IliasHDZ",
-	"description": "Rendering optimization mod",
-	"dependencies": {
-		"geode.node-ids": ">=v1.20.0"
-	},
+	"developer": "IliasHDZ & JPAndroid",
+	"description": "Rendering optimization mod - Android Port by JPAndroid",
 	"tags": [
 		"performance",
 		"utility"
@@ -30,6 +28,11 @@
 		]
 	},
 	"settings": {
+		"port_credit": {
+			"name": "Ported by JPAndroid",
+			"type": "title",
+			"description": "Official mobile optimization port created by JPAndroid."
+		},
 		"enabled": {
 			"name": "Bismuth enabled",
 			"type": "bool",

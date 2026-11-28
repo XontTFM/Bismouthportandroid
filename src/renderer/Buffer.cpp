@@ -1,4 +1,5 @@
 #include "Buffer.hpp"
+#include <cstring>
 
 using namespace geode::prelude;
 
@@ -20,7 +21,15 @@ void Buffer::read(void* data, usize size, usize offset) {
     glGetIntegerv(GL_ARRAY_BUFFER_BINDING, &previouslyBoundBuffer);
 
     glBindBuffer(GL_ARRAY_BUFFER, id);
+#ifdef GEODE_IS_WINDOWS
     glGetBufferSubData(GL_ARRAY_BUFFER, offset, size, data);
+#else
+    void* ptr = glMapBufferRange(GL_ARRAY_BUFFER, offset, size, GL_MAP_READ_BIT);
+    if (ptr) {
+        std::memcpy(data, ptr, size);
+        glUnmapBuffer(GL_ARRAY_BUFFER);
+    }
+#endif
 
     glBindBuffer(GL_ARRAY_BUFFER, previouslyBoundBuffer);
 }

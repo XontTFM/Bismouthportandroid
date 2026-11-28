@@ -1,5 +1,5 @@
 #include "Geode/cocos/CCDirector.h"
-#include "Geode/cocos/platform/win32/CCGL.h"
+#include "gl.hpp"
 #include "Renderer.hpp"
 #include <Geode/binding/Standalones.hpp>
 #include <cstddef>
@@ -11,7 +11,11 @@ DifferenceMode::~DifferenceMode() {
 }
 
 void DifferenceMode::drawSceneHook() {
+#ifdef GEODE_IS_WINDOWS
     auto currentSize = CCDirector::get()->getOpenGLView()->getWindowedSize();
+#else
+    auto currentSize = CCDirector::get()->getOpenGLView()->getFrameSize();
+#endif
 
     if (lastSize != currentSize) {
         prepare(currentSize.width, currentSize.height);

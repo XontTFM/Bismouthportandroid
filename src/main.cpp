@@ -6,14 +6,11 @@
 
 using namespace geode::prelude;
 
+/*
 #include <Geode/modify/GJBaseGameLayer.hpp>
 class $modify(MyGJBaseGameLayer, GJBaseGameLayer) {
-    /*
-    void processMoveActions() {
-        ((decomp_GJBaseGameLayer*)this)->processMoveActions();
-    }
-    */
 };
+*/
 
 /*
 

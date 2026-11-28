@@ -1,6 +1,19 @@
 #pragma once
 
+#ifdef GEODE_IS_WINDOWS
 #include <Geode/cocos/platform/win32/CCGL.h>
+#else
+#include <Geode/cocos/platform/CCGL.h>
+#undef glBindVertexArray
+#undef glDeleteVertexArrays
+#undef glGenVertexArrays
+#undef glBindVertexArrayOES
+#undef glDeleteVertexArraysOES
+#undef glGenVertexArraysOES
+#include <GLES3/gl32.h>
+#include <GLES3/gl3ext.h>
+#include <EGL/egl.h>
+#endif
 
 /*
     This file adds the required OpenGL 4.3 functions as

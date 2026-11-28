@@ -89,24 +89,6 @@ class $modify(MyPlayLayer, PlayLayer) {
     }
 };
 
-#include <Geode/modify/CheckpointObject.hpp>
-class $modify(MyCheckpointObject, CheckpointObject) {
-    struct Fields {
-        CheckpointObject* checkpoint;
-        ~Fields() {
-            auto renderer = Renderer::get();
-            if (renderer)
-                renderer->getGroupManager().removeCheckpoint(checkpoint);
-        }
-    };
-
-    bool init() {
-        if (!CheckpointObject::init()) return false;
-        m_fields.self()->checkpoint = this;
-        return true;
-    }
-};
-
 static void removeDecoObjects(CCArray* array) {
     for (u32 i = 0; i < array->count();) {
         auto object = (GameObject*)array->objectAtIndex(i);

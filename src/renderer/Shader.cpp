@@ -1,5 +1,5 @@
 #include "Shader.hpp"
-#include "Geode/cocos/platform/win32/CCGL.h"
+#include "gl.hpp"
 #include "common.hpp"
 #include "glslang/MachineIndependent/Versions.h"
 
